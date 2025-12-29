@@ -1,0 +1,239 @@
+@use '@angular/material' as mat;
+
+// Use prebuilt theme
+@include mat.core();
+
+// Define the custom theme using system tokens
+$income-evo-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+  ),
+));
+
+// Apply the theme to all components
+html {
+  @include mat.all-component-themes($income-evo-theme);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+// Light theme (default)
+:root, [data-theme="light"] {
+  --primary-color: #667eea;
+  --primary-hover: #5a67d8;
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+  --bg-primary: #f7fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-hover: #edf2f7;
+  --border-color: #e2e8f0;
+  --success-color: #16a34a;
+  --danger-color: #dc2626;
+  --warning-color: #f59e0b;
+  --toolbar-bg: var(--primary-color);
+  --toolbar-text: #ffffff;
+  --scrollbar-thumb: #c1c1c1;
+  --scrollbar-thumb-hover: #a8a8a8;
+}
+
+// Warm theme (sepia/reader mode)
+[data-theme="warm"] {
+  --primary-color: #8b7355;
+  --primary-hover: #7a6548;
+  --text-primary: #3d3229;
+  --text-secondary: #5c4f42;
+  --text-muted: #8b7d6b;
+  --bg-primary: #f5f0e6;
+  --bg-secondary: #ebe4d6;
+  --bg-card: #faf7f0;
+  --bg-hover: #e8e0d0;
+  --border-color: #d4c9b8;
+  --success-color: #558b55;
+  --danger-color: #a65d5d;
+  --warning-color: #b8963c;
+  --toolbar-bg: #5c4f42;
+  --toolbar-text: #faf7f0;
+  --scrollbar-thumb: #c4b8a5;
+  --scrollbar-thumb-hover: #a89b88;
+}
+
+// Dark theme
+[data-theme="dark"] {
+  --primary-color: #818cf8;
+  --primary-hover: #6366f1;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card: #1e293b;
+  --bg-hover: #334155;
+  --border-color: #334155;
+  --success-color: #4ade80;
+  --danger-color: #f87171;
+  --warning-color: #fbbf24;
+  --toolbar-bg: #1e293b;
+  --toolbar-text: #f1f5f9;
+  --scrollbar-thumb: #475569;
+  --scrollbar-thumb-hover: #64748b;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+// Material table customizations
+.mat-mdc-table {
+  background: transparent !important;
+}
+
+.mat-mdc-header-cell {
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mat-mdc-cell {
+  font-size: 0.875rem !important;
+  color: var(--text-primary) !important;
+}
+
+.mat-mdc-row {
+  background: var(--bg-card) !important;
+}
+
+// Material card customizations
+.mat-mdc-card {
+  --mdc-elevated-card-container-color: var(--bg-card);
+  background: var(--bg-card) !important;
+  transition: background-color 0.3s ease;
+}
+
+// Material toolbar
+.mat-toolbar {
+  background: var(--toolbar-bg) !important;
+  color: var(--toolbar-text) !important;
+}
+
+// Material tabs
+.mat-mdc-tab-header {
+  background: var(--bg-card) !important;
+}
+
+.mat-mdc-tab:not(.mat-mdc-tab-disabled) .mdc-tab__text-label {
+  color: var(--text-secondary) !important;
+}
+
+.mat-mdc-tab:not(.mat-mdc-tab-disabled).mdc-tab--active .mdc-tab__text-label {
+  color: var(--primary-color) !important;
+}
+
+// Material form fields
+.mat-mdc-form-field {
+  .mdc-text-field--outlined {
+    --mdc-outlined-text-field-container-color: var(--bg-card);
+  }
+}
+
+// Material expansion panel
+.mat-expansion-panel {
+  background: var(--bg-card) !important;
+}
+
+// Material chips
+.mat-mdc-chip {
+  background: var(--bg-secondary) !important;
+  color: var(--text-secondary) !important;
+}
+
+// Change badge styles
+.change-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  padding: 0.125rem 0.5rem;
+  border-radius: 12px;
+  margin-left: 0.5rem;
+
+  &.positive {
+    background: rgba(22, 163, 74, 0.15);
+    color: var(--success-color);
+  }
+
+  &.negative {
+    background: rgba(220, 38, 38, 0.15);
+    color: var(--danger-color);
+  }
+}
+
+// Dark theme specific overrides
+[data-theme="dark"] {
+  .mat-mdc-card {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  .change-badge {
+    &.positive {
+      background: rgba(74, 222, 128, 0.15);
+    }
+
+    &.negative {
+      background: rgba(248, 113, 113, 0.15);
+    }
+  }
+
+  input, select {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+  }
+}
+
+// Warm theme specific overrides
+[data-theme="warm"] {
+  .mat-mdc-card {
+    box-shadow: 0 1px 3px rgba(60, 50, 40, 0.1) !important;
+  }
+}

@@ -1,0 +1,97 @@
+<div class="app-container">
+  <mat-toolbar color="primary" class="app-toolbar">
+    <div class="toolbar-content">
+      <div class="toolbar-title-section">
+        <span class="toolbar-title">Income Evolution</span>
+        <span class="toolbar-subtitle">Track your compensation over time</span>
+      </div>
+      <button mat-icon-button [matMenuTriggerFor]="themeMenu" matTooltip="Change theme" class="theme-button">
+        <mat-icon>{{ getThemeIcon() }}</mat-icon>
+      </button>
+      <mat-menu #themeMenu="matMenu">
+        <button mat-menu-item (click)="setTheme('light')">
+          <mat-icon>light_mode</mat-icon>
+          <span>Light</span>
+        </button>
+        <button mat-menu-item (click)="setTheme('warm')">
+          <mat-icon>wb_sunny</mat-icon>
+          <span>Warm</span>
+        </button>
+        <button mat-menu-item (click)="setTheme('dark')">
+          <mat-icon>dark_mode</mat-icon>
+          <span>Dark</span>
+        </button>
+      </mat-menu>
+    </div>
+  </mat-toolbar>
+
+  <mat-tab-group #tabGroup [(selectedIndex)]="selectedTabIndex" mat-stretch-tabs="false" mat-align-tabs="center" class="main-tabs">
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>account_balance_wallet</mat-icon>
+        <span class="tab-label">Take-Home</span>
+      </ng-template>
+      <div class="tab-content">
+        <div class="charts-section">
+          <app-take-home-charts />
+        </div>
+        <div class="table-section">
+          <app-take-home-table />
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>trending_up</mat-icon>
+        <span class="tab-label">Compensation</span>
+      </ng-template>
+      <div class="tab-content">
+        <div class="charts-section">
+          <app-fiscal-year-charts />
+        </div>
+        <div class="table-section">
+          <app-fiscal-year-table />
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>description</mat-icon>
+        <span class="tab-label">Records</span>
+      </ng-template>
+      <div class="tab-content">
+        <mat-accordion class="records-accordion">
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <mat-icon>upload_file</mat-icon>
+                Upload Excel File
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <app-excel-upload />
+          </mat-expansion-panel>
+
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <mat-icon>add_circle</mat-icon>
+                Add New Income Record
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <app-income-form />
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <div class="table-section">
+          <app-income-table />
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+
+  <footer class="app-footer">
+    <p>Data stored locally in your browser</p>
+  </footer>
+</div>

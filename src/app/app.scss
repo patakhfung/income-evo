@@ -1,0 +1,172 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  transition: background-color 0.3s ease;
+}
+
+.app-toolbar {
+  padding: 0 1rem;
+  min-height: 64px;
+
+  .toolbar-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .toolbar-title-section {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 0;
+  }
+
+  .toolbar-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .toolbar-subtitle {
+    font-size: 0.75rem;
+    opacity: 0.85;
+    font-weight: 400;
+  }
+
+  .theme-button {
+    opacity: 0.9;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+.main-tabs {
+  flex: 1;
+  background: var(--bg-primary);
+  transition: background-color 0.3s ease;
+
+  ::ng-deep {
+    .mat-mdc-tab-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .mat-mdc-tab-labels {
+      justify-content: center;
+    }
+
+    .mat-mdc-tab {
+      padding: 0 24px;
+      min-width: 140px;
+    }
+
+    .mat-mdc-tab-body-wrapper {
+      flex: 1;
+    }
+  }
+
+  .tab-label {
+    margin-left: 8px;
+  }
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.tab-content {
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.charts-section {
+  margin-bottom: 1.5rem;
+}
+
+.table-section {
+  margin-top: 1rem;
+}
+
+.records-accordion {
+  margin-bottom: 1.5rem;
+
+  mat-expansion-panel {
+    margin-bottom: 0.5rem;
+    border-radius: 8px !important;
+
+    &:last-child {
+      margin-bottom: 1rem;
+    }
+  }
+
+  mat-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 500;
+    color: var(--text-primary);
+
+    mat-icon {
+      color: var(--primary-color);
+    }
+  }
+}
+
+.app-footer {
+  padding: 1rem;
+  text-align: center;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+
+  p {
+    margin: 0;
+  }
+}
+
+// Mobile responsive
+@media (max-width: 640px) {
+  .app-toolbar {
+    .toolbar-title {
+      font-size: 1.1rem;
+    }
+
+    .toolbar-subtitle {
+      font-size: 0.7rem;
+    }
+  }
+
+  .main-tabs {
+    ::ng-deep {
+      .mat-mdc-tab {
+        padding: 0 12px;
+        min-width: auto;
+      }
+    }
+
+    .tab-label {
+      display: none;
+    }
+  }
+
+  .tab-content {
+    padding: 1rem;
+  }
+}
